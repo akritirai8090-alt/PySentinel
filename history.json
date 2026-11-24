@@ -1,0 +1,92 @@
+[
+    {
+        "date": "2026-11-24 15:34:53",
+        "results": [
+            {
+                "name": "Disk Space Check",
+                "status": "OK",
+                "detail": "Free space: 82.42%"
+            },
+            {
+                "name": "Folder Size Check",
+                "status": "OK",
+                "detail": "Folder size: 0.02 MB"
+            },
+            {
+                "name": "Large File Check",
+                "status": "OK",
+                "detail": "No large files found"
+            }
+        ]
+    },
+    {
+        "date": "2026-11-24 15:43:53",
+        "results": [
+            {
+                "name": "Disk Space Check",
+                "status": "OK",
+                "detail": "Free space: 82.42%"
+            },
+            {
+                "name": "Folder Size Check",
+                "status": "OK",
+                "detail": "Folder size: 0.03 MB"
+            },
+            {
+                "name": "Large File Check",
+                "status": "OK",
+                "detail": "No large files found"
+            }
+        ]
+    },
+    {
+        "date": "2026-11-24 15:50:51",
+        "results": [
+            {
+                "name": "Disk Space Check",
+                "status": "OK",
+                "detail": "Free space: 82.42%"
+            },
+            {
+                "name": "Folder Size Check",
+                "status": "OK",
+                "detail": "Folder size: 0.03 MB"
+            },
+            {
+                "name": "Large File Check",
+                "status": "OK",
+                "detail": "No large files found"
+            },
+            {
+                "name": "File Age Check",
+                "status": "OK",
+                "detail": "Recently modified files: 16"
+            }
+        ]
+    },
+    {
+        "date": "2026-11-24 15:52:05",
+        "results": [
+            {
+                "name": "Disk Space Check",
+                "status": "OK",
+                "detail": "Free space: 82.42%"
+            },
+            {
+                "name": "Folder Size Check",
+                "status": "OK",
+                "detail": "Folder size: 0.03 MB"
+            },
+            {
+                "name": "Large File Check",
+                "status": "OK",
+                "detail": "No large files found"
+            },
+            {
+                "name": "File Age Check",
+                "status": "OK",
+                "detail": "Recently modified files: 16"
+            }
+        ]
+    }
+]

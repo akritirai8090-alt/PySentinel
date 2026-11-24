@@ -1,0 +1,91 @@
+Time:2026-11-17 23:46:56.568661 | Free Disk: 81.38% |Folder Size: 0 Bytes
+Time:2026-11-18 01:01:58.800596 | Free Disk: 81.39% |Folder Size: 0 Bytes
+Time:2026-11-18 01:12:39.123871 | Free Disk: 81.39% |Folder Size: 207 Bytes
+Time:2026-11-18 20:29:51.637101 | Free Disk: 81.41% |Folder Size: 207 Bytes
+Time:2026-11-18 20:40:29.892638 | Free Disk: 81.41% |Folder Size: 207 Bytes
+
+========== SYSTEM HEALTH REPORT ==========
+Time: 2026-11-18 20:57:14.782138
+Free Disk: 81.33%
+Folder Size: 207 Bytes
+
+TOP 5 LARGEST FILES:
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file1.txt - 43 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file2.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file3.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file4.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file5.txt - 41 Bytes
+==========================================
+
+========== SYSTEM HEALTH REPORT ==========
+Time: 2026-11-18 21:10:29.516555
+Free Disk: 81.33%
+Folder Size: 207 Bytes
+
+TOP 5 LARGEST FILES:
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file1.txt - 43 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file2.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file3.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file4.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file5.txt - 41 Bytes
+==========================================
+
+========== SYSTEM HEALTH REPORT ==========
+Time: 2026-11-18 21:13:37.822605
+Free Disk: 81.33%
+Folder Size: 207 Bytes
+
+TOP 5 LARGEST FILES:
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file1.txt - 43 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file2.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file3.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file4.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file5.txt - 41 Bytes
+==========================================
+
+========== SYSTEM HEALTH REPORT ==========
+Time: 2026-11-18 21:15:06.133483
+Free Disk: 81.33%
+Folder Size: 0 Bytes
+
+TOP 5 LARGEST FILES:
+==========================================
+
+========== SYSTEM HEALTH REPORT ==========
+Time: 2026-11-18 21:18:01.901236
+Free Disk: 81.31%
+Folder Size: 207 Bytes
+
+TOP 5 LARGEST FILES:
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file1.txt - 43 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file2.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file3.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file4.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file5.txt - 41 Bytes
+==========================================
+
+========== SYSTEM HEALTH REPORT ==========
+Time: 2026-11-18 21:47:53.369142
+Free Disk: 81.23%
+Folder Size: 207 Bytes
+
+TOP 5 LARGEST FILES:
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file1.txt - 43 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file2.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file3.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file4.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file5.txt - 41 Bytes
+==========================================
+
+========== SYSTEM HEALTH REPORT ==========
+Time: 2026-11-18 21:48:27.922871
+Free Disk: 81.23%
+Folder Size: 207 Bytes
+
+TOP 5 LARGEST FILES:
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file1.txt - 43 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file2.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file3.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file4.txt - 41 Bytes
+C:\Users\HP\OneDrive\Desktop\py-intership\test_folder\file5.txt - 41 Bytes
+==========================================
