@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+health_log.txt
+.venv/
+venv/
+.env
