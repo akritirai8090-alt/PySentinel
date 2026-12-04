@@ -1,0 +1,109 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="refresh" content="60">
+        <title>PySentinel Status</title>
+
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 30px;
+                background: #f4f6f9;
+            }
+
+            h1 {
+                color: #243447;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                background: white;
+            }
+
+            th, td {
+                padding: 12px;
+                border: 1px solid #ddd;
+                text-align: left;
+            }
+
+            th {
+                background: #243447;
+                color: white;
+            }
+
+            .ok {
+                color: green;
+                font-weight: bold;
+            }
+
+            .warn {
+                color: orange;
+                font-weight: bold;
+            }
+
+            .fail {
+                color: red;
+                font-weight: bold;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <h1>PySentinel System Status</h1>
+
+        <p>Last checked: 2026-12-05 00:28:43</p>
+
+        <table>
+            <tr>
+                <th>Check Name</th>
+                <th>Status</th>
+                <th>Details</th>
+                <th>Last Checked</th>
+            </tr>
+
+            
+        <tr>
+            <td>Disk Space Check</td>
+            <td class="ok">OK</td>
+            <td>Free space: 81.49%</td>
+            <td>2026-12-05 00:28:43</td>
+        </tr>
+        
+        <tr>
+            <td>Folder Size Check</td>
+            <td class="ok">OK</td>
+            <td>Folder size: 0.20 MB</td>
+            <td>2026-12-05 00:28:43</td>
+        </tr>
+        
+        <tr>
+            <td>Large File Check</td>
+            <td class="ok">OK</td>
+            <td>No large files found</td>
+            <td>2026-12-05 00:28:43</td>
+        </tr>
+        
+        <tr>
+            <td>File Age Check</td>
+            <td class="ok">OK</td>
+            <td>Recently modified files: 42</td>
+            <td>2026-12-05 00:28:43</td>
+        </tr>
+        
+        <tr>
+            <td>Website Uptime Check</td>
+            <td class="fail">FAIL</td>
+            <td>Checked 5 website(s); details saved in uptime.csv</td>
+            <td>2026-12-05 00:28:43</td>
+        </tr>
+        
+
+        </table>
+
+    </body>
+    </html>
+    

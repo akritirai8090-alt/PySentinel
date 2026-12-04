@@ -1,9 +1,14 @@
 
-# STEP 8: Main Program
-
 import argparse
 import json
+import time
+import html
+import webbrowser
+
+from pathlib import Path
 from datetime import datetime
+
+from alerts import AlertManager
 
 from checks import (
     DiskSpaceCheck,
@@ -17,7 +22,7 @@ from checks import (
 from config import load_config
 
 
-# STEP 10: Save Run History
+# WEEK 1-2: SAVE RUN HISTORY
 
 def save_history(results):
 
@@ -30,7 +35,6 @@ def save_history(results):
     except (FileNotFoundError, json.JSONDecodeError):
         history = []
 
-    # Create new run record
     run_record = {
         "date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "results": results
@@ -38,7 +42,6 @@ def save_history(results):
 
     history.append(run_record)
 
-    # Keep only last 50 runs
     history = history[-50:]
 
     with open(history_file, "w") as file:
@@ -47,7 +50,7 @@ def save_history(results):
     print("\nRun history saved successfully!")
 
 
-# STEP 12: Display History Summary
+# WEEK 2: DISPLAY HISTORY SUMMARY
 
 def show_summary():
 
@@ -63,7 +66,6 @@ def show_summary():
 
     for run in history:
         for result in run["results"]:
-
             if result["status"] == "FAIL":
                 total_failures += 1
 
@@ -73,115 +75,326 @@ def show_summary():
     print("========================================")
 
 
-# STEP 13: Command Line Argument
+# BUILD ALL MONITORING CHECKS
 
-parser = argparse.ArgumentParser(
-    description="PySentinel System Monitoring Tool"
-)
+def build_checks(config):
 
-parser.add_argument(
-    "--summary",
-    action="store_true",
-    help="Display monitoring history summary"
-)
-
-args = parser.parse_args()
-
-
-# STEP 14: Program Execution
-
-if args.summary:
-
-    show_summary()
-
-else:
-
-    # Load configuration
-    config = load_config()
-
-    print("Configuration Loaded Successfully!")
-    print(config)
-
-    # Create monitoring checks
     checks = []
 
-    # 1. Disk Space Check
     disk_check = DiskSpaceCheck(
         ".",
         config["min_free_percent"]
     )
     checks.append(disk_check)
 
-    # 2. Folder Size, Large File and File Age Checks
     for folder in config["folders_to_watch"]:
 
-        # Folder Size Check
         folder_check = FolderSizeCheck(
             folder,
             config["max_folder_mb"]
         )
         checks.append(folder_check)
 
-        # Large File Check
         large_file_check = LargeFileCheck(
             folder,
             config["max_file_mb"]
         )
         checks.append(large_file_check)
 
-        # File Age Check
         file_age_check = FileAgeCheck(
             folder,
             days=7
         )
         checks.append(file_age_check)
 
-    # Week 3: Website uptime monitoring
+    # WEEK 3: WEBSITE UPTIME CHECK
+
     website_check = WebsiteCheck(
         config.get("sites", []),
         timeout=config.get("request_timeout", 5),
         slow_threshold=config.get("slow_threshold", 2.5)
     )
+
     checks.append(website_check)
 
-    # Run all monitoring checks
-    results = []
+    return checks
 
-    for check in checks:
-        result = check.run()
-        results.append(result)
 
-        # Display individual website results as well as the overall check
-        if result.get("websites"):
-            for website in result["websites"]:
-                print("  ", website["name"], "|", website["status"], "|", website["detail"])
+# WEEK 4: GENERATE HTML STATUS PAGE
 
-    # Display colored results
-    print("\n========== PySentinel Report ==========")
+def generate_status_page(results):
+
+    checked_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    rows = ""
 
     for result in results:
 
         status = result["status"]
 
         if status == "OK":
-            color = "\033[92m"
+            status_class = "ok"
 
         elif status == "WARN":
-            color = "\033[93m"
+            status_class = "warn"
 
         else:
-            color = "\033[91m"
+            status_class = "fail"
 
-        reset = "\033[0m"
+        name = html.escape(str(result["name"]))
+        detail = html.escape(str(result["detail"]))
 
-        print("\nCheck:", result["name"])
-        print("Status:", color + status + reset)
-        print("Detail:", result["detail"])
+        rows += f"""
+        <tr>
+            <td>{name}</td>
+            <td class="{status_class}">{status}</td>
+            <td>{detail}</td>
+            <td>{checked_at}</td>
+        </tr>
+        """
 
-    print("\n========== Report Completed ==========")
+    page = f"""
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="refresh" content="60">
+        <title>PySentinel Status</title>
 
-    # Save monitoring history
+        <style>
+            body {{
+                font-family: Arial, sans-serif;
+                margin: 30px;
+                background: #f4f6f9;
+            }}
+
+            h1 {{
+                color: #243447;
+            }}
+
+            table {{
+                width: 100%;
+                border-collapse: collapse;
+                background: white;
+            }}
+
+            th, td {{
+                padding: 12px;
+                border: 1px solid #ddd;
+                text-align: left;
+            }}
+
+            th {{
+                background: #243447;
+                color: white;
+            }}
+
+            .ok {{
+                color: green;
+                font-weight: bold;
+            }}
+
+            .warn {{
+                color: orange;
+                font-weight: bold;
+            }}
+
+            .fail {{
+                color: red;
+                font-weight: bold;
+            }}
+        </style>
+    </head>
+
+    <body>
+
+        <h1>PySentinel System Status</h1>
+
+        <p>Last checked: {checked_at}</p>
+
+        <table>
+            <tr>
+                <th>Check Name</th>
+                <th>Status</th>
+                <th>Details</th>
+                <th>Last Checked</th>
+            </tr>
+
+            {rows}
+
+        </table>
+
+    </body>
+    </html>
+    """
+
+    with open("status.html", "w", encoding="utf-8") as file:
+        file.write(page)
+
+    print("\nHTML status page generated successfully!")
+
+
+# WEEK 4: RUN ONE MONITORING ROUND
+
+def run_monitoring_round(checks, alert_manager):
+
+    results = []
+
+    print("\n========== PySentinel Monitoring Round ==========")
+    print("Time:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+
+    for check in checks:
+
+        result = check.run()
+        results.append(result)
+
+        # WEEK 4: FAILURE ALERTS
+
+        alert_manager.check_status(result)
+
+        if result.get("websites"):
+
+            for website in result["websites"]:
+
+                print(
+                    "  ",
+                    website["name"],
+                    "|",
+                    website["status"],
+                    "|",
+                    website["detail"]
+                )
+
+    print("\n========== PySentinel Report ==========")
+
+    for result in results:
+
+        print(
+            "\nCheck:", result["name"],
+            "| Status:", result["status"],
+            "| Detail:", result["detail"]
+        )
+
     save_history(results)
 
-    # Week 3: Uptime percentages from uptime.csv
+    # WEEK 3: UPTIME REPORT
+
     show_uptime_report()
+
+    # WEEK 4: HTML STATUS PAGE
+
+    generate_status_page(results)
+
+    return results
+
+
+# WEEK 4: CONTINUOUS WATCH MODE
+
+def watch_mode(checks, alert_manager, interval):
+
+    print("\nPySentinel Watch Mode Started!")
+    print("Monitoring interval:", interval, "seconds")
+    print("Press Ctrl + C to stop monitoring.")
+
+    first_round = True
+
+    try:
+
+        while True:
+
+            results = run_monitoring_round(
+                checks,
+                alert_manager
+            )
+
+            # Open the status page in browser only once.
+            # The page refreshes automatically.
+
+            if first_round:
+
+                status_path = Path("status.html").resolve()
+                webbrowser.open(status_path.as_uri())
+
+                first_round = False
+
+            print(
+                f"\nNext monitoring round in {interval} seconds..."
+            )
+
+            time.sleep(interval)
+
+    except KeyboardInterrupt:
+
+        print("\n\nPySentinel monitoring stopped safely.")
+
+    finally:
+
+        print("Watch Mode Exited.")
+
+
+# MAIN PROGRAM
+
+def main():
+
+    parser = argparse.ArgumentParser(
+        description="PySentinel System Monitoring Tool"
+    )
+
+    parser.add_argument(
+        "--summary",
+        action="store_true",
+        help="Display monitoring history summary"
+    )
+
+    parser.add_argument(
+        "mode",
+        nargs="?",
+        choices=["watch"],
+        help="Run continuous monitoring"
+    )
+
+    parser.add_argument(
+        "--every",
+        type=int,
+        default=60,
+        help="Monitoring interval in seconds"
+    )
+
+    args = parser.parse_args()
+
+    if args.summary:
+
+        show_summary()
+        return
+
+    if args.every <= 0:
+
+        parser.error("--every must be greater than zero")
+
+    config = load_config()
+
+    print("Configuration Loaded Successfully!")
+    print(config)
+
+    checks = build_checks(config)
+
+    alert_manager = AlertManager()
+
+    if args.mode == "watch":
+
+        watch_mode(
+            checks,
+            alert_manager,
+            args.every
+        )
+
+    else:
+
+        results = run_monitoring_round(
+            checks,
+            alert_manager
+        )
+
+
+if __name__ == "__main__":
+    main()
