@@ -163,3 +163,98 @@ class FileAgeCheck(Check):
         }
 
     
+# WEEK 3: Website Uptime Check
+import csv
+from datetime import datetime
+import requests
+
+class WebsiteCheck(Check):
+    """Checks configured websites and records each result in uptime.csv."""
+
+    def __init__(self, sites, timeout=5, slow_threshold=2.5, csv_file="uptime.csv"):
+        super().__init__("Website Uptime Check")
+        self.sites = sites
+        self.timeout = timeout
+        self.slow_threshold = slow_threshold
+        self.csv_file = csv_file
+
+    def run(self):
+        results = []
+
+        for url in self.sites:
+            checked_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            status = "FAIL"
+            response_time = ""
+            reason = ""
+
+            try:
+                response = requests.get(url, timeout=self.timeout)
+                response_time = round(response.elapsed.total_seconds(), 3)
+
+                if not 200 <= response.status_code < 400:
+                    reason = f"HTTP status code {response.status_code}"
+                elif response_time > self.slow_threshold:
+                    status = "WARN"
+                    reason = f"Slow response: {response_time}s"
+                else:
+                    status = "OK"
+                    reason = f"HTTP {response.status_code}"
+
+            except requests.exceptions.Timeout:
+                reason = f"Request timed out after {self.timeout} seconds"
+            except requests.exceptions.RequestException as error:
+                reason = f"Request failed: {error}"
+            except Exception as error:
+                reason = f"Unexpected error: {error}"
+
+            results.append({
+                "name": f"Website: {url}",
+                "status": status,
+                "detail": reason,
+                "url": url,
+                "response_time": response_time
+            })
+
+            self._save_result(checked_at, url, status, response_time, reason)
+
+        overall_status = "OK"
+        if any(item["status"] == "FAIL" for item in results):
+            overall_status = "FAIL"
+        elif any(item["status"] == "WARN" for item in results):
+            overall_status = "WARN"
+
+        return {
+            "name": self.name,
+            "status": overall_status,
+            "detail": f"Checked {len(results)} website(s); details saved in {self.csv_file}",
+            "websites": results
+        }
+
+    def _save_result(self, checked_at, url, status, response_time, reason):
+        file_exists = os.path.exists(self.csv_file)
+        with open(self.csv_file, "a", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+            if not file_exists or os.path.getsize(self.csv_file) == 0:
+                writer.writerow(["timestamp", "url", "status", "response_time_seconds", "reason"])
+            writer.writerow([checked_at, url, status, response_time, reason])
+
+
+def show_uptime_report(csv_file="uptime.csv"):
+    """Print uptime percentages calculated from recorded CSV rows."""
+    records = {}
+    try:
+        with open(csv_file, "r", newline="", encoding="utf-8") as file:
+            for row in csv.DictReader(file):
+                url = row.get("url", "")
+                if url:
+                    records.setdefault(url, []).append(row.get("status", "FAIL"))
+    except FileNotFoundError:
+        print("No uptime data found yet. Run the monitor first.")
+        return
+
+    print("\n========== Website Uptime Report ==========")
+    for url, statuses in records.items():
+        successful = sum(status in ("OK", "WARN") for status in statuses)
+        percentage = (successful / len(statuses)) * 100
+        print(f"{url}: {percentage:.2f}% ({successful}/{len(statuses)} successful checks)")
+    print("===========================================")

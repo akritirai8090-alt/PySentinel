@@ -1,9 +1,17 @@
-
 {
     "min_free_percent": 20,
     "max_folder_mb": 500,
     "max_file_mb": 100,
     "folders_to_watch": [
         "."
-    ]
+    ],
+    "sites": [
+        "https://example.com",
+        "https://httpbin.org/status/200",
+        "https://httpbin.org/status/404",
+        "https://jsonplaceholder.typicode.com",
+        "https://this-site-does-not-exist-12345.invalid"
+    ],
+    "request_timeout": 5,
+    "slow_threshold": 2.5
 }

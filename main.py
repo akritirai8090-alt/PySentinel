@@ -9,7 +9,9 @@ from checks import (
     DiskSpaceCheck,
     FolderSizeCheck,
     LargeFileCheck,
-    FileAgeCheck
+    FileAgeCheck,
+    WebsiteCheck,
+    show_uptime_report
 )
 
 from config import load_config
@@ -134,12 +136,25 @@ else:
         )
         checks.append(file_age_check)
 
+    # Week 3: Website uptime monitoring
+    website_check = WebsiteCheck(
+        config.get("sites", []),
+        timeout=config.get("request_timeout", 5),
+        slow_threshold=config.get("slow_threshold", 2.5)
+    )
+    checks.append(website_check)
+
     # Run all monitoring checks
     results = []
 
     for check in checks:
         result = check.run()
         results.append(result)
+
+        # Display individual website results as well as the overall check
+        if result.get("websites"):
+            for website in result["websites"]:
+                print("  ", website["name"], "|", website["status"], "|", website["detail"])
 
     # Display colored results
     print("\n========== PySentinel Report ==========")
@@ -167,3 +182,6 @@ else:
 
     # Save monitoring history
     save_history(results)
+
+    # Week 3: Uptime percentages from uptime.csv
+    show_uptime_report()

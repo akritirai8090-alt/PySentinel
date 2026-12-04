@@ -1,0 +1,21 @@
+timestamp,url,status,response_time_seconds,reason
+2026-12-04 22:44:48,https://example.com,OK,0.694,HTTP 200
+2026-12-04 22:44:49,https://httpbin.org/status/200,OK,0.825,HTTP 200
+2026-12-04 22:44:49,https://httpbin.org/status/404,FAIL,0.776,HTTP status code 404
+2026-12-04 22:44:50,https://jsonplaceholder.typicode.com,OK,0.899,HTTP 200
+2026-12-04 22:44:51,https://this-site-does-not-exist-12345.invalid,FAIL,,"Request failed: HTTPSConnectionPool(host='this-site-does-not-exist-12345.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(""HTTPSConnection(host='this-site-does-not-exist-12345.invalid', port=443): Failed to resolve 'this-site-does-not-exist-12345.invalid' ([Errno 11001] getaddrinfo failed)""))"
+2026-12-04 22:48:01,https://example.com,FAIL,,"Request failed: HTTPSConnectionPool(host='example.com', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(""HTTPSConnection(host='example.com', port=443): Failed to resolve 'example.com' ([Errno 11001] getaddrinfo failed)""))"
+2026-12-04 22:48:01,https://httpbin.org/status/200,FAIL,,"Request failed: HTTPSConnectionPool(host='httpbin.org', port=443): Max retries exceeded with url: /status/200 (Caused by NameResolutionError(""HTTPSConnection(host='httpbin.org', port=443): Failed to resolve 'httpbin.org' ([Errno 11001] getaddrinfo failed)""))"
+2026-12-04 22:48:01,https://httpbin.org/status/404,FAIL,,"Request failed: HTTPSConnectionPool(host='httpbin.org', port=443): Max retries exceeded with url: /status/404 (Caused by NameResolutionError(""HTTPSConnection(host='httpbin.org', port=443): Failed to resolve 'httpbin.org' ([Errno 11001] getaddrinfo failed)""))"
+2026-12-04 22:48:01,https://jsonplaceholder.typicode.com,FAIL,,"Request failed: HTTPSConnectionPool(host='jsonplaceholder.typicode.com', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(""HTTPSConnection(host='jsonplaceholder.typicode.com', port=443): Failed to resolve 'jsonplaceholder.typicode.com' ([Errno 11001] getaddrinfo failed)""))"
+2026-12-04 22:48:01,https://this-site-does-not-exist-12345.invalid,FAIL,,"Request failed: HTTPSConnectionPool(host='this-site-does-not-exist-12345.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(""HTTPSConnection(host='this-site-does-not-exist-12345.invalid', port=443): Failed to resolve 'this-site-does-not-exist-12345.invalid' ([Errno 11001] getaddrinfo failed)""))"
+2026-12-04 22:50:58,https://example.com,OK,1.825,HTTP 200
+2026-12-04 22:51:00,https://httpbin.org/status/200,OK,0.826,HTTP 200
+2026-12-04 22:51:01,https://httpbin.org/status/404,FAIL,0.834,HTTP status code 404
+2026-12-04 22:51:02,https://jsonplaceholder.typicode.com,OK,1.033,HTTP 200
+2026-12-04 22:51:03,https://this-site-does-not-exist-12345.invalid,FAIL,,"Request failed: HTTPSConnectionPool(host='this-site-does-not-exist-12345.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(""HTTPSConnection(host='this-site-does-not-exist-12345.invalid', port=443): Failed to resolve 'this-site-does-not-exist-12345.invalid' ([Errno 11001] getaddrinfo failed)""))"
+2026-12-04 22:52:51,https://example.com,OK,0.847,HTTP 200
+2026-12-04 22:52:51,https://httpbin.org/status/200,OK,0.855,HTTP 200
+2026-12-04 22:52:52,https://httpbin.org/status/404,FAIL,0.899,HTTP status code 404
+2026-12-04 22:52:53,https://jsonplaceholder.typicode.com,WARN,4.919,Slow response: 4.919s
+2026-12-04 22:52:59,https://this-site-does-not-exist-12345.invalid,FAIL,,"Request failed: HTTPSConnectionPool(host='this-site-does-not-exist-12345.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(""HTTPSConnection(host='this-site-does-not-exist-12345.invalid', port=443): Failed to resolve 'this-site-does-not-exist-12345.invalid' ([Errno 11001] getaddrinfo failed)""))"

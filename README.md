@@ -1,75 +1,107 @@
-# PySentinel – System Health Monitoring Tool
+# PySentinel – System Health & Website Uptime Monitoring Tool
 
 ## About the Project
 
-PySentinel is a Python-based system monitoring tool that generates system health reports and monitors disk space, folder size, large files, and recently modified files.
+PySentinel is a Python-based monitoring application designed to monitor local system health and website availability. It combines object-oriented programming, configurable monitoring thresholds, automated error handling, and data logging to generate useful monitoring reports.
 
-The project uses Object-Oriented Programming (OOP) and JSON-based configuration to perform automated system monitoring.
+The project was developed incrementally across three weeks, integrating system monitoring with website uptime tracking.
 
 ## Features
 
-### Week 1 Features
-- Checks total, used, and free disk space.
+### Week 1 – System Monitoring
+- Monitors total, used, and free disk space.
 - Calculates folder size.
-- Finds the top 5 largest files.
-- Converts bytes into readable units (KB, MB, GB).
+- Identifies the top 5 largest files.
+- Converts bytes into human-readable units (KB, MB, GB).
 - Saves system health reports in `health_log.txt`.
 
-### Week 2 Features
-- Object-Oriented Programming using classes.
-- Disk Space Monitoring.
-- Folder Size Monitoring.
-- Large File Detection.
-- File Age Check (recently modified files).
-- Configurable thresholds using `config.json`.
-- Colored terminal output (OK, WARN, FAIL).
-- Saves monitoring history in `history.json`.
-- Keeps the last 50 monitoring runs.
-- Displays total runs and failures using `--summary`.
+### Week 2 – Object-Oriented Monitoring
+- Implements OOP classes for disk space, folder size, large files, and file age checks.
+- Loads configurable thresholds from `config.json`.
+- Displays colored terminal statuses (OK, WARN, FAIL).
+- Stores the last 50 monitoring runs in `history.json`.
+- Provides monitoring statistics through the `--summary` command.
+
+### Week 3 – Website Uptime Monitoring
+- Checks multiple configured websites using the Python `requests` library.
+- Implements request timeouts to prevent indefinite waiting.
+- Measures website response times.
+- Identifies HTTP errors, slow responses, timeouts, and connection failures.
+- Continues monitoring even when a website is unreachable.
+- Logs timestamps, URLs, statuses, response times, and failure reasons in `uptime.csv`.
+- Calculates uptime percentages using recorded CSV entries.
 
 ## Technologies Used
 
 - Python
-- Object-Oriented Programming
-- OS Module
-- Shutil Module
+- Object-Oriented Programming (OOP)
+- Requests
 - JSON
-- Datetime Module
-- Argparse Module
+- CSV
+- OS and Shutil
+- Datetime
+- Argparse
 
 ## How to Run
 
-1. Open the project folder in VS Code.
-2. Open the terminal.
-3. Run the following command:
-
-### Week 1 Version
+### 1. Install Dependencies
 
 ```bash
-python monitor.py
+python -m pip install -r requirements.txt
 ```
 
-### Week 2 Version – Normal Monitoring
+### 2. Run the Monitoring Application
 
 ```bash
 python main.py
 ```
 
-### View Monitoring Summary
+### 3. View Monitoring History Summary
 
 ```bash
 python main.py --summary
 ```
 
+## Configuration
+
+The application uses `config.json` to configure:
+
+- Minimum free disk space percentage.
+- Maximum folder size.
+- Maximum individual file size.
+- Folders to monitor.
+- Websites to check.
+- Request timeout.
+- Slow response threshold.
+
+Website URLs can be modified to monitor different websites or test failure scenarios.
+
+## Testing and Error Handling
+
+PySentinel was tested under different conditions:
+
+- Successful website responses (HTTP 200).
+- HTTP 404 error responses.
+- Invalid and unreachable website URLs.
+- Slow website responses.
+- Network disconnection (Wi-Fi OFF).
+
+The application handles website request failures without terminating the complete monitoring process.
+
 ## Project Files
 
-- `monitor.py` – Week 1 monitoring program.
-- `main.py` – Main Week 2 program.
-- `checks.py` – Monitoring check classes.
-- `config.py` – Configuration loader.
-- `config.json` – Monitoring thresholds.
-- `history.json` – Saved monitoring history.
-- `health_log.txt` – Week 1 saved health reports.
-- `test_folder/` – Folder used for testing.
-- `README.md` – Project documentation.
-- `.gitignore` – Files excluded from Git tracking.
+| File | Description |
+|---|---|
+| `monitor.py` | Week 1 system monitoring functionality |
+| `main.py` | Main application integrating monitoring checks |
+| `checks.py` | OOP system checks and WebsiteCheck |
+| `config.py` | JSON configuration loader |
+| `config.json` | Monitoring thresholds and website settings |
+| `requirements.txt` | Project dependencies |
+| `history.json` | Monitoring run history |
+| `uptime.csv` | Website uptime records |
+| `health_log.txt` | Saved system health reports |
+
+## Project Outcome
+
+PySentinel integrates system health monitoring and website uptime tracking into a single Python application. It demonstrates practical implementation of OOP, configuration management, exception handling, data logging, and monitoring reports.
